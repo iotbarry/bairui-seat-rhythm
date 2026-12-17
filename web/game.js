@@ -151,7 +151,19 @@ device()
 if(new URLSearchParams(location.search).get('connect')==='1')setup()
 $('retry').onclick=()=>location.reload()
 Promise.all(['hero','space','city','sky'].map(async name=>{
- let im=pics[name]=new Image();im.src=name+'.webp';await im.decode()
+ for(let attempt=0;attempt<3;attempt++){
+   const im=new Image()
+   im.src=name+'.webp'+(attempt?'?retry='+attempt:'')
+   try{
+     await im.decode()
+     pics[name]=im
+     return
+   }catch(error){
+     if(attempt===2)throw error
+     put('loadText','正在重新加载赛道…')
+     await new Promise(resolve=>setTimeout(resolve,attempt?900:300))
+   }
+ }
 })).then(()=>{
  loaded=true
  document.body.dataset.status='ok'
@@ -163,5 +175,3 @@ Promise.all(['hero','space','city','sky'].map(async name=>{
  $('retry').hidden=false
 })
 })()
-
-
