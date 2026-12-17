@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.webp binary
+*.pyw text eol=lf
+*.bin binary
+*.ico binary
+*.mp3 binary
+*.png binary

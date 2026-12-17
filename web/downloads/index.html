@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工位音游下载与源码 · 程序猿白瑞</title>
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="下载程序猿白瑞的工位音游，查看网页版、Windows 版、ESP32-S3 程序和坐垫接线图。没有设备也能在线跟练。">
+<link rel="icon" href="../hero.webp">
+<style>
+:root{color-scheme:dark;--ink:#fffcf1;--muted:#b9c5db;--gold:#ffda7c;--teal:#8af4db;--line:#313950;font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;background:#090e1c;color:var(--ink)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:radial-gradient(ellipse 64% 525px at 75% 175px,#2b2850,transparent),linear-gradient(#0f152a,transparent 680px)}
+svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+a:hover{color:var(--gold)}
+.wrap{width:min(1150px,90%);margin:auto}
+nav,nav a,.action,.flex,.link,footer,.row,.title,.icon,.pair,.row a{display:flex;align-items:center}
+nav,footer,.title{justify-content:space-between}
+nav{height:76px;border-bottom:1px solid #ffffff1f}
+nav a,.link,.row a{min-height:44px;gap:8px;font-size:15px;font-weight:bold}
+nav a:first-child{color:var(--muted)}
+nav a:last-child,.link,.row a{color:var(--gold)}
+nav a:hover,.row a:hover,.link:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:.88fr 1.12fr;gap:4.5%;align-items:center;padding:clamp(48px,6.2vw,82px) 0}
+.eyebrow{color:var(--gold);font-size:14px;letter-spacing:2px;font-weight:bold}
+.eyebrow:before{content:"";display:inline-block;width:16px;height:12px;margin:0 11px 0 3px;transform:skewX(-16deg);background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px)}
+h1{font-size:clamp(35px,4.05vw,56px);line-height:1.18;letter-spacing:-.045em;margin:16px 0 18px}h1 span{color:var(--gold)}
+p,.meta,footer{color:var(--muted)}.intro p{max-width:26em}
+.flex{flex-wrap:wrap;gap:8px 23px;margin:27px 0 11px}
+.action{gap:10px;color:#21190b;background:linear-gradient(105deg,#ffeb99,#ffc15c);border-radius:10px;padding:14px 22px;font-weight:bold;box-shadow:0 5px 30px #ffb63214}
+.action:hover{color:#21190b;filter:brightness(1.07)}
+.meta{font-size:13px}
+figure{position:relative;display:grid;box-shadow:0 22px 70px #0208189c;border:1px solid #536087;border-radius:15px;overflow:hidden;background:#0d142b}
+figure img{width:100%;height:auto;display:block;object-fit:contain}
+.shelf{border-top:1px solid var(--line);padding:36px 0 26px}
+h2{font-size:clamp(24px,2.5vw,32px);letter-spacing:-.02em}
+.title{gap:14px 20px;margin-bottom:12px;flex-wrap:wrap}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:21px;padding:25px 0;border-bottom:1px solid var(--line)}
+.icon{border-radius:12px;background:#192a37;color:var(--teal);width:52px;height:52px;justify-content:center;font-size:21px}
+.row h3{font-size:19px;line-height:1.4}
+.row p{font-size:15px;margin-top:6px}
+.row a{white-space:nowrap;justify-content:flex-end}
+.pair{gap:26px;flex-wrap:wrap}
+.row small{font-weight:400;color:var(--muted);font-size:13px}
+.usage{margin:12px 0 50px}
+.usage h2{margin-bottom:12px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font-size:17px;font-weight:bold;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font-size:24px}details[open] summary:after{content:"−"}
+details p{padding:0 34px 20px 0;max-width:58em}
+details a,footer a{color:var(--gold);text-decoration:underline;text-underline-offset:5px}
+footer{gap:18px;flex-wrap:wrap;font-size:14px;padding:0 0 41px}
+@media(max-width:930px){.hero{grid-template-columns:1fr 1fr;gap:4%}.action{padding:13px 16px}.flex{gap:5px 17px}.row{gap:16px}.pair{gap:18px}.row p{font-size:14px}}
+@media(max-width:760px){nav{height:62px}nav a,.link{font-size:14px}.wrap{width:calc(100% - 40px)}.hero{display:flex;flex-direction:column;align-items:stretch;gap:30px;padding:34px 0}h1{font-size:clamp(34px,8.8vw,48px)}.intro p{font-size:15px}.flex{margin:20px 0 8px}.shelf{padding-top:24px}.row{grid-template-columns:36px 1fr;gap:4px 14px;align-items:start;padding:20px 0 12px}.row a,.row .pair{grid-column:2;justify-content:start}.icon{width:36px;height:36px;font-size:17px;border-radius:8px}.row h3{font-size:17px}.title{margin-bottom:2px;gap:6px 14px}.pair{gap:3px 20px}summary{font-size:16px}details p{font-size:15px;padding-right:8px}footer{gap:14px}.usage{margin-bottom:30px}}
+@media(max-width:369px){.wrap{width:calc(100% - 32px)}.flex{font-size:14px;gap:3px 13px}.action{padding:13px 12px}.meta{font-size:12px}.link,nav a{font-size:13px}.row{gap:5px 10px}.title .link{min-height:35px}}
+</style></head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M3 12h18"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 5V2m6 3V2M9 22v-3m6 3v-3M5 9H2m3 6H2m20-6h-3m3 6h-3M9 9h6v6H9z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><path d="M3 6V4h7l2 3h9v13H3zm0 4h18"/></symbol>
+</defs></svg>
+<div class="wrap">
+<nav><a href="https://bairui-world.vercel.app/#inventions"><svg aria-hidden="true"><use href="#back"/></svg>白瑞的作品</a><a href="../">在线体验<svg aria-hidden="true"><use href="#arrow"/></svg></a></nav>
+<main>
+<section class="hero">
+<div class="intro"><div class="eyebrow">程序猿白瑞 &nbsp;/&nbsp; 工位音游</div>
+<h1>在工位悄悄提肛，<br><span>惊艳所有人</span></h1>
+<p>跟着花瓣开合，飞过三关。两分钟一局，直接在网页玩，也可以下载到电脑离线跟练。</p>
+<div class="flex"><a class="action" href="https://bairui-world.vercel.app/seat/downloads/seat-windows.exe" download><svg aria-hidden="true"><use href="#down"/></svg>下载 Windows 版</a><a class="link" href="../?connect=1">连接坐垫 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="meta">Windows 10 / 11 · 64 位 &nbsp;·&nbsp; 28.0 MB &nbsp;·&nbsp; v1.0.0</div>
+</div>
+<a href="../" aria-label="打开网页版"><figure><img src="seat-preview.webp" width="1440" height="900" alt="提肛小白第一关，花瓣在云端赛道上方开合"></figure></a>
+</section>
+<section class="shelf">
+<div class="title"><h2>源码与硬件资料</h2><a class="link" href="https://github.com/iotbarry/bairui-seat-rhythm">在 GitHub 查看 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="row"><div class="icon"><svg aria-hidden="true"><use href="#files"/></svg></div><div><h3>完整项目源码</h3><p>网页版、电脑端、坐垫程序、画面、音乐和测试说明。</p></div><a href="https://bairui-world.vercel.app/seat/downloads/seat-complete.zip" download>全部下载 <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+<div class="row"><div class="icon"><svg aria-hidden="true"><use href="#cpu"/></svg></div><div><h3>ESP32-S3 坐垫套件</h3><p>含接线图、固件、源码和写入说明。先确认开发板型号。</p></div><div class="pair"><a href="https://bairui-world.vercel.app/seat/downloads/wiring.svg" target="_blank" rel="noopener">查看接线图 <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://bairui-world.vercel.app/seat/downloads/seat-s3.zip" download>下载套件 <svg aria-hidden="true"><use href="#down"/></svg></a></div></div>
+<div class="row"><div class="icon"><svg aria-hidden="true"><use href="#globe"/></svg></div><div><h3>网页版源码</h3><p>包括动画、关卡、节奏判定、蓝牙与 USB 串口连接。</p></div><a href="https://bairui-world.vercel.app/seat/downloads/seat-web.zip" download>下载网页 <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+<div class="row"><div class="icon"><svg aria-hidden="true"><use href="#code"/></svg></div><div><h3>电脑端源码</h3><p>适合自己改游戏、制作 Windows 版或重新编曲。</p></div><a href="https://bairui-world.vercel.app/seat/downloads/seat-source.zip" download>下载源码 <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+</section>
+<section class="usage"><h2>开始之前</h2>
+<details open><summary>手里没有坐垫，怎么玩？</summary><p>点<a href="../">在线体验</a>，选择「跟着练」。花合时轻轻上提，花开时放松，保持自然呼吸，不舒服就停下。三关只按节奏走，不打分。还可以点「菊花开合」看演示。</p></details>
+<details><summary>如何连接蓝牙或 USB 串口？</summary><p>先按套件说明给 ESP32-S3 写入程序。用电脑上的新版 Chrome 或 Edge 打开<a href="../?connect=1">连接坐垫</a>，用数据线接电脑后选对应串口，或在蓝牙列表中选 BaiRui-Seat。每次用其中一种即可。按提示校准后再进游戏挑战。浏览器没有提供设备选项时，可用 Windows 版。</p></details>
+<details><summary>蜘蛛网薄膜能测出收缩强度吗？</summary><p>这款垫子只有按下、松开两种状态，坐上后可能一直导通，建议放桌上用手测试。连续压力片可以让花瓣随座面压力变化，换个坐姿也会影响读数。坐垫无法判定肌肉收缩强度或动作是否正确。</p></details>
+<details><summary>坐垫读数会保存吗？</summary><p>读数只在当前页面或电脑软件内处理，不上传、不留历史记录。蓝牙没有设配对密码，建议在可信环境下使用。需要关掉蓝牙时，请按套件说明设置为仅 USB 传输。</p></details>
+<details><summary>Windows 版需要安装吗？</summary><p>下载后直接打开，电脑需要具备 WebView2 运行环境。此版未签名，请核对来源和<a href="https://bairui-world.vercel.app/seat/downloads/SHA256SUMS.txt">文件校验值</a>，不确定时可直接在线体验。</p></details>
+</section></main>
+<footer><span>程序猿白瑞 · 工位音游</span><div class="pair"><a href="https://bairui-world.vercel.app/seat/downloads/README.txt">使用说明</a><a href="https://bairui-world.vercel.app/seat/downloads/SHA256SUMS.txt">文件校验值</a><a href="https://github.com/iotbarry/bairui-seat-rhythm/issues">反馈问题</a></div></footer>
+</div></body></html>

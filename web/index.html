@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>在工位悄悄提肛，惊艳所有人 · 程序猿白瑞的工位音游</title>
+<meta name="description" content="跟程序猿白瑞飞过三关，两分钟就能跟练。接入 ESP32-S3 坐垫，还可以挑战节奏、看菊花开合，下载电脑软件和完整源码。">
+<meta name="theme-color" content="#080f24">
+<link rel="preload" as="image" href="hero.webp">
+<link rel="preload" as="image" href="space.webp">
+<link rel="icon" href="hero.webp">
+<style>
+:root{color-scheme:dark;--mint:#90ffe5;--gold:#ffdb76;--white:#fffdf8;--note:#b8cbe4}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;font:15px/1.6 'HarmonyOS Sans SC','Microsoft YaHei','PingFang SC',sans-serif;background:#060f20;color:var(--white)}
+body{height:100vh;height:100dvh;display:flex;justify-content:center;align-items:center;overflow:hidden;user-select:none}
+body:before{content:'';position:fixed;inset:-35px;background:linear-gradient(118deg,#13193bc0,#060d1dee 80%),url(city.webp) center 38%/cover;filter:blur(14px);pointer-events:none}
+main{position:relative;width:min(100%,1340px);height:100%;display:flex;align-items:center;justify-content:center}
+#scene{height:100%;max-width:56.25vh;flex:0 0 auto;overflow:hidden;position:relative;box-shadow:0 0 60px #02061f80}
+canvas#game{height:100%;aspect-ratio:9/16;display:block;width:auto}
+aside{display:flex;flex:1;flex-direction:column;position:relative;max-width:590px;min-width:0;padding:5px clamp(24px,4.4vw,70px);max-height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#2b4964 transparent}
+aside>*{flex-shrink:0}
+nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+nav a{display:inline-flex;align-items:center;gap:6px;min-height:42px;font-size:14px;color:#d7e6ff;text-decoration:none;font-weight:600;outline-offset:3px}
+nav a:last-child{color:var(--gold)}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+#loader{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:10px;background:#060f20;color:var(--gold);font-size:15px}
+button:disabled{filter:saturate(.4);opacity:.72;cursor:progress}
+h1,h2,p{margin:0}h1{font-size:clamp(35px,4.5vw,64px);letter-spacing:-.045em;line-height:1.24;white-space:nowrap;transform:skew(-5deg);margin:1.8vh 0 2.4vh}h1 em{font-style:normal;color:var(--gold);font-size:1.18em}h2{font-size:clamp(26px,4vw,42px);line-height:1.32;margin:13px 0 12px}
+.eyebrow{font-size:12px;font-weight:bold;letter-spacing:.16em;color:var(--gold);display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:'';width:23px;height:14px;background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 8px);transform:skew(-18deg)}
+p{color:var(--note);font-size:clamp(13px,1.53vw,16px)}button{font:inherit;font-weight:bold;cursor:pointer;border:1px solid #587494;outline-offset:4px;border-radius:10px;background:#182e4e;color:var(--white);padding:12px 18px;transition:filter .15s,transform .15s;touch-action:manipulation}button:hover{filter:brightness(1.14)}button:active{transform:translateY(2px)}button:focus-visible{outline:2px solid var(--gold)}
+.actions{margin:3.4vh 0 2vh;display:grid;gap:12px}.actions button{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;width:100%;line-height:1.4;font-size:clamp(17px,2.25vw,23px);padding:clamp(10px,1.84vh,18px) 20px}
+.actions button:after{content:'';width:11px;height:11px;transform:rotate(-45deg);border-right:3px solid;border-bottom:3px solid;margin-inline-end:4px}.actions small{display:block;font-size:13px;opacity:.88;font-weight:normal;margin-top:3px}
+.primary{background:linear-gradient(108deg,#ffeb9a,#ffbf52);border-color:#ffeb90;color:#271600;box-shadow:0 4px 23px #ffae2618}
+#challenge{background:linear-gradient(107deg,#193e58,#153349);border-color:#43887f;color:var(--mint)}
+#challenge.isready{background:var(--mint);color:#06222a}
+.sub{display:flex;gap:8px;margin:12px 0}.sub>*{flex:1;font-size:14px;padding:10px 5px;border-color:#354360;background:#16213b}
+#device{font-size:13px;display:flex;align-items:center;color:var(--note);gap:9px;border-top:1px solid #ffffff24;padding-top:2.5vh;margin-top:2vh}#device:before{content:'';border-radius:50%;background:#829aba;width:8px;height:8px}#device.on:before{background:var(--mint);box-shadow:0 0 11px #82ffe3aa}
+#status{flex:1}.bare{background:none;border:0;color:var(--mint);font-size:14px;padding:4px 0}.safety{font-size:12px;line-height:1.7;color:#9db6d0;margin:1.2vh 0 0}
+#pauseMask{position:absolute;inset:0;background:#050e27bc;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;backdrop-filter:blur(7px);text-align:center;padding:38px}#pauseMask button{width:88%}
+#stats{margin:4vh 0;display:flex;justify-content:space-between;color:var(--note);border-block:1px solid #28405c;padding:16px 0;font-size:14px}#stats b{display:block;color:var(--white);font:38px/1.3 Impact,Arial}
+#tip{color:var(--mint);min-height:3em;font-size:20px}
+#rules{margin:13px 0 6px;padding:14px 0;color:#e0eaff;line-height:1.9;font-size:14px}
+#msg{color:var(--gold);font-size:14px;margin-top:10px}
+#tool{display:none} [hidden]{display:none!important}
+@media(max-aspect-ratio: 1/1),(max-width:680px){
+ main{display:block;height:100%;overflow:auto}
+ aside{position:static;padding:4px max(20px,6vw) calc(20px + env(safe-area-inset-bottom));margin:auto;max-height:none}
+ nav{position:absolute;inset:0 0 auto;z-index:1;padding:calc(6px + env(safe-area-inset-top)) max(18px,5vw) 24px;background:linear-gradient(#03081ff2,#0412249c 58%,transparent)}
+ nav a{font-size:13px;text-shadow:0 1px 4px #060a1f}
+ #scene{margin:auto;width:100%;height:clamp(225px,38vh,475px);max-width:none;box-shadow:none;mask-image:linear-gradient(#000 78%,transparent);-webkit-mask-image:linear-gradient(#000 78%,transparent)}
+ #game{width:100%!important;max-width:min(675px,64vh);height:auto!important;position:absolute;top:50%;left:50%;transform:translate(-50%,-39%)}
+ h1{font-size:clamp(33px,8.8vw,48px);margin:1vh 0 1.8vh}h1 br{display:none}h1 em{display:block}
+ #home .actions{margin:14px 0}.actions button{padding:11px 17px}#device{margin-top:12px;padding-top:13px}#home .sub{margin:8px 0}
+}
+@media(max-aspect-ratio: 1/1) and (min-width:500px){
+ #scene{height:min(44vh,520px)}
+ body:not(.playing) #game{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+}
+@media(max-aspect-ratio: 1/1),(max-width:680px),(max-height:480px){
+ .playing #scene{height:min(100dvh,177.7778vw);width:min(100vw,56.25dvh);max-width:none;mask-image:none;-webkit-mask-image:none}
+ .playing #game{transform:none;top:0;left:0;max-width:none;position:absolute;width:100%!important;height:auto!important}
+ .playing #tool{display:flex;position:absolute;bottom:1.2%;left:0;right:0;justify-content:center;gap:2%}
+ #tool button{background:#061128dc;border-radius:24px;padding:7px clamp(7px,3.5vw,20px);font-size:14px;white-space:nowrap}
+ .playing aside{display:none}.playing main{display:flex;overflow:hidden}
+ .playing #pauseMask{z-index:2}
+}
+@media(max-height:480px){
+ .playing #tool{position:fixed;left:calc(50% + 29dvh);right:4px;top:0;bottom:0;flex-direction:column;align-items:center;gap:10px}
+ #tool button{padding-inline:7px}#pauseMask{padding:12px}#pauseMask h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media(max-height:680px) and (min-width:681px){h1{font-size:36px}aside{padding-block:14px}.actions{margin:14px 0}#stats{margin:14px 0}}
+</style></head>
+<body><main>
+<div id="scene"><canvas width="900" height="1600" id="game" aria-label="工位节奏挑战画面"></canvas>
+<div id="loader" role="status"><span id="loadText">正在准备赛道…</span><button id="retry" hidden>重新加载</button><noscript>请在浏览器中启用 JavaScript 体验游戏。</noscript></div>
+<div id="pauseMask" hidden><div class="eyebrow" id="why">已暂停</div><h2>放松一下</h2><button id="resume" class="primary">继续</button><button id="quit">回到首页</button></div>
+<div id="tool"><button id="smallPause">暂停</button><button id="smallMute">静音</button><button id="smallHome">首页</button></div></div>
+<aside>
+<section id="home">
+<nav aria-label="作品导航">
+<a href="https://bairui-world.vercel.app/#inventions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h18"/></svg>白瑞的作品</a>
+<a href="./downloads/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>软件下载与源码</a>
+</nav>
+<h1>在工位悄悄提肛<br><em>惊艳所有人</em></h1>
+<p>两分钟，飞过三关。花合时轻轻上提，花开时彻底放松。正常呼吸，不舒服就停。</p>
+<div class="actions">
+<button id="follow" class="primary" disabled><span>跟着练<small>无需设备，跟着动画和口令练习</small></span></button>
+<button id="challenge" disabled><span>游戏挑战<small id="goHint">先用 USB 或蓝牙连接坐垫</small></span></button>
+</div>
+<div class="sub"><button id="monitor" disabled>菊花开合</button><button id="guideBtn" aria-controls="rules" aria-expanded="false">玩法说明</button></div>
+<div id="rules" hidden>金条到线时轻提，松开提示出现就放松。小白、达人、狂魔三关共 10 组，起落都踩准才记一组。命中 6 组就能通关，力量大小不加分。跟练不计分。<br>开关垫请放桌上用手试按。连续压力片须校准后再玩，换坐姿也可能触发。</div>
+</section>
+<section id="player" hidden>
+<div class="eyebrow" id="playMode"></div><h2 id="playTitle"></h2>
+<p id="playHelp"></p>
+<div id="stats"></div><p id="tip"></p>
+<div class="actions"><button class="primary" id="pause">暂停</button></div>
+<div class="sub"><button id="mute">静音</button><button id="return">回到首页</button></div>
+</section>
+<div id="device"><span id="status">未连接设备</span><button class="bare" id="connect">连接坐垫</button></div>
+<div id="msg" hidden role="status"></div><p class="safety">坐垫信号只反映受压变化，不能判断肌肉收缩。<br>读数仅在本机显示，关掉网页后不保留。</p>
+</aside>
+</main><audio id="song" preload="metadata" src="game.mp3"></audio>
+<script src="stage.js"></script><script src="pad.js"></script><script src="judge.js"></script><script src="game.js"></script></body></html>

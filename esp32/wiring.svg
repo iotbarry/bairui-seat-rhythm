@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1340" viewBox="0 0 1200 1340" role="img" aria-label="在工位悄悄提肛，惊艳所有人，ESP32-S3 游戏控制器接线速查">
+  <defs>
+    <style>
+      text {font-family:'Microsoft YaHei','PingFang SC',sans-serif;fill:#152542;font-size:24px}
+      .mono {font-family:Consolas,monospace;font-weight:700}
+      .top {font-size:19px;letter-spacing:2px;fill:#527185;font-weight:700}
+      .title {font-weight:700;font-size:46px}
+      .sec {font-size:30px;font-weight:700}
+      .muted {fill:#50647e;font-size:22px}
+      .wire {fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+      .signal {stroke:#008579}
+      .ground {stroke:#576d85}
+      .power {stroke:#c34c24}
+      .card {fill:white;stroke:#c8d8e1;stroke-width:2}
+      .board {fill:#122846}
+      .white {fill:white}
+      .teal {fill:#55efd2}
+      .note {font-size:20px}
+    </style>
+    <pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 0 H18 M0 0 V18" fill="none" stroke="#607c92" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="1340" fill="#eef4f8"/>
+  <path d="M52 55 H87" stroke="#008579" stroke-width="6"/>
+  <text x="102" y="62" class="top">程序猿白瑞　 /　工位节奏游戏　 /　控制器 01</text>
+  <text x="52" y="130" class="title">ESP32-S3 坐垫接线速查</text>
+  <text x="52" y="180" class="muted">断电后接线。按板上的引脚名称接，图中位置只示意连接关系。两种输入可以单用，也可以同时接。</text>
+
+  <rect x="48" y="220" width="1104" height="366" rx="22" class="card"/>
+  <text x="88" y="282" class="sec">01　蜘蛛网薄膜开关　·　按下 / 松开</text>
+  <text x="88" y="327" class="muted">适用于两线无源开关，先用万用表确认空载断开、按压导通。</text>
+  <rect x="93" y="369" width="282" height="128" rx="16" class="board"/>
+  <text x="116" y="440" class="white mono">ESP32-S3</text>
+  <text x="343" y="417" text-anchor="end" class="teal mono">GPIO5</text>
+  <text x="343" y="469" text-anchor="end" class="white mono">GND</text>
+  <path d="M375 410 H839" class="wire signal"/>
+  <path d="M375 464 H839" class="wire ground"/>
+  <circle cx="375" cy="410" r="9" fill="#008579"/><circle cx="375" cy="464" r="9" fill="#576d85"/>
+  <text x="605" y="396" text-anchor="middle" class="note">任选一根</text>
+  <text x="605" y="450" text-anchor="middle" class="note">另一根</text>
+  <rect x="839" y="360" width="260" height="143" rx="13" class="board"/>
+  <rect x="839" y="360" width="260" height="143" rx="13" fill="url(#mesh)"/>
+  <text x="969" y="426" class="white mono" text-anchor="middle">XSENTEL</text>
+  <text x="969" y="464" class="white note" text-anchor="middle">400 × 400 mm</text>
+  <text x="88" y="551" class="muted">坐上去若一直导通，就只能判断有人坐着。可用手按压试玩，薄膜两端不要另接电源。</text>
+
+  <rect x="48" y="616" width="1104" height="445" rx="22" class="card"/>
+  <text x="88" y="678" class="sec">02　压敏电阻片　·　连续读数</text>
+  <text x="88" y="723" class="muted">只适用于受压后阻值下降的无源电阻片。不要把上面的通断薄膜接到这里。</text>
+  <rect x="93" y="761" width="282" height="225" rx="16" class="board"/>
+  <text x="116" y="882" class="white mono">ESP32-S3</text>
+  <text x="343" y="806" text-anchor="end" class="mono" style="fill:#ffa37e">3V3</text>
+  <text x="343" y="882" text-anchor="end" class="teal mono">GPIO4</text>
+  <text x="343" y="962" text-anchor="end" class="white mono">GND</text>
+  <path d="M375 798 H487" class="wire power"/>
+  <rect x="487" y="780" width="106" height="36" class="wire power"/>
+  <path d="M593 798 H750" class="wire power"/>
+  <rect x="750" y="772" width="200" height="52" rx="8" fill="#ffe5d8" stroke="#c34c24" stroke-width="3"/>
+  <text x="540" y="765" text-anchor="middle" class="note">2.2 kΩ</text>
+  <text x="850" y="806" text-anchor="middle" class="note">压敏电阻片</text>
+  <path d="M950 798 H1033 V874 H375" class="wire signal"/>
+  <path d="M1033 874 V891" class="wire signal"/>
+  <rect x="1016" y="891" width="34" height="46" class="wire ground"/>
+  <text x="993" y="920" class="note" text-anchor="end">10 kΩ</text>
+  <path d="M1033 937 V954 H375" class="wire ground"/>
+  <path d="M715 874 V905 H691 H739" class="wire signal"/>
+  <path d="M691 922 H739 H715 V954" class="wire ground"/>
+  <text x="686" y="920" text-anchor="end" class="note">100 nF</text>
+  <circle cx="375" cy="798" r="9" fill="#c34c24"/><circle cx="375" cy="874" r="9" fill="#008579"/>
+  <circle cx="375" cy="954" r="9" fill="#576d85"/><circle cx="715" cy="874" r="7" fill="#008579"/>
+  <circle cx="715" cy="954" r="7" fill="#576d85"/><circle cx="1033" cy="874" r="7" fill="#008579"/>
+  <text x="88" y="1025" class="muted">电容靠近 GPIO4。只用板上的 3V3。进入游戏后选择连续压力，静坐与按压分别校准。</text>
+
+  <rect x="48" y="1092" width="1104" height="202" rx="22" class="board"/>
+  <text x="88" y="1141" class="teal" style="font-weight:700">先给板子写入配套程序，再选一种方式连接电脑</text>
+  <text x="88" y="1185" class="white note">USB　接一根支持传数据的线，选新出现的串口。只用有线时，可断电后将 GPIO6 接 GND 再上电。</text>
+  <text x="88" y="1225" class="white note">蓝牙　GPIO6 留空，开发板通电，在游戏里选 BaiRui-Seat。未设置配对密码，仅在可信环境使用。</text>
+  <text x="88" y="1265" class="white note">板子和接头放椅子外。只隔着绝缘坐垫感应压力。移动或换姿势也能触发，不能据此判断提肛是否正确。</text>
+</svg>
