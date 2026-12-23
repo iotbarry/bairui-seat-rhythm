@@ -1,0 +1,4 @@
+MediaPipe Tasks Vision 0.10.14 and Face Landmarker float16 v1, Google LLC. Apache License 2.0. See LICENSE.txt.
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.14
+https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+The JS module file extension was changed to .js. No camera frames are stored.

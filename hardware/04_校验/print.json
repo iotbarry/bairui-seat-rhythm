@@ -1,0 +1,68 @@
+[
+  {
+    "part": "P1",
+    "filename": "01_foot.stl",
+    "mm": [
+      160.0,
+      40.0,
+      6.3
+    ],
+    "cc": 15.144,
+    "closed": true
+  },
+  {
+    "part": "P2",
+    "filename": "02_spine.stl",
+    "mm": [
+      134.0,
+      19.0,
+      19.0
+    ],
+    "cc": 44.499,
+    "closed": true
+  },
+  {
+    "part": "P3",
+    "filename": "00_motor_fit.stl",
+    "mm": [
+      26.0,
+      13.8,
+      6.6
+    ],
+    "cc": 1.371,
+    "closed": true
+  },
+  {
+    "part": "P4",
+    "filename": "03_spring.stl",
+    "mm": [
+      80.0,
+      6.4,
+      8.0
+    ],
+    "cc": 2.313,
+    "closed": true
+  },
+  {
+    "part": "T1",
+    "filename": "00_spring_sample.stl",
+    "mm": [
+      32.0,
+      6.4,
+      8.0
+    ],
+    "cc": 0.924,
+    "closed": true
+  },
+  {
+    "part": "T2",
+    "filename": "00_peg_test_print_twice.stl",
+    "mm": [
+      34.0,
+      23.0,
+      6.3
+    ],
+    "cc": 1.873,
+    "closed": true
+  }
+]

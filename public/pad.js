@@ -78,14 +78,14 @@
   function calibrate(){
     if(!link||raw===null)return;
     if(current)return reset('待校准','校准已取消。');
-    reset('校准中',mode==='D'?'手指按住再松开，跟随上方提示。':'坐稳，轻轻提起、完全放松。不适请停止。');
+    reset('校准中',mode==='D'?'手指按住再松开，跟随上方提示。':'坐稳，轻轻夹紧、完全放松。不适请停止。');
     current={start:now(),sets:ends.map(()=>[])};
     update();progress(now());
   }
   function progress(t){
     const c=current, elapsed=(t-c.start)/1000, index=ends.findIndex(l=>l>elapsed);
     if(index<0)return check(c.sets);
-    const cue=mode==='D'?['手离开垫子','用手轻按住','松手，试着打字','再用手轻按住','松手']:['自然放松','轻轻提起','放松，试着打字','再轻轻提起','完全放松'];
+    const cue=mode==='D'?['手离开垫子','用手轻按住','松手，试着打字','再用手轻按住','松手']:['自然放松','轻轻夹紧','放松，试着打字','再轻轻夹紧','完全放松'];
     $('guide').textContent=(index+1)+'/5　'+cue[index]+'　'+Math.ceil(ends[index]-elapsed)+' 秒';
     $('fill').style.width=String(elapsed/11*100)+'%';
     if(raw!==null && elapsed>=(index===0?0:ends[index-1])+(index===2 ? 0.8 : 1.05)) c.sets[index].push(raw);

@@ -5,3 +5,11 @@
 *.ico binary
 *.mp3 binary
 *.png binary
+
+*.wasm binary
+*.task binary
+*.3mf binary
+*.pdf binary
+*.stl binary
+hardware/** -text
+esp32-io15/** -text

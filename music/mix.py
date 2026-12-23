@@ -5,7 +5,7 @@ os.chdir(Path(__file__).resolve().parent)
 out=Path('mix')
 out.mkdir(exist_ok=True)
 Path('temp').mkdir(exist_ok=True)
-cues={'ready': '坐稳，轻轻往上提，再放松。正常呼吸，不舒服就停。', 'up': '轻提', 'down': '放松', 'hold': '轻轻提', 'breathe': '肩膀放松，别憋气。', 'city': '提肛达人，准备。', 'meeting': '临时开会？那正好，歇一会儿。', 'space': '提肛狂魔，听准节拍。', 'end': '好，彻底放松。今天这班，就上到这儿。'}
+cues={'ready': '坐稳，轻轻夹紧，再放松。正常呼吸，不舒服就停。', 'up': '夹紧', 'down': '放松', 'hold': '轻轻夹紧', 'breathe': '肩膀放松，别憋气。', 'city': '提肛达人，准备。', 'meeting': '临时开会？那正好，歇一会儿。', 'space': '提肛狂魔，听准节拍。', 'end': '好，彻底放松。今天这班，就上到这儿。'}
 import numpy as np,json
 from scipy.io import wavfile
 from scipy import signal

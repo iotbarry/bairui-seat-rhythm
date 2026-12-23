@@ -105,7 +105,7 @@ def hardware(browser, web, kind):
     def enter():
         run("testSeat.frames(12, false)")
         ui.locator("#challenge").click()
-        expect(ui.locator("#playMode")).to_contain_text("设备挑战")
+        expect(ui.locator("#playMode")).to_contain_text("坐垫挑战")
         page.wait_for_function("!document.querySelector('audio').paused")
 
     ui.locator("#challenge").click()
@@ -153,13 +153,16 @@ def hardware(browser, web, kind):
     page.wait_for_function("!document.querySelector('audio').paused")
     ui.locator("#return").click()
 
-    check(run("Rhythm.notes.length"), 10, "谱面长度")
-    for count in (5, 6, 10):
+    check(run("Rhythm.notes.length"), 10, "跟练谱面长度")
+    check(run("Rush.notes.length"), 60, "挑战谱面长度")
+    check(run("Rush.goal"), 45, "通关门槛")
+    check(run("Rush.tempo"), [156, 168, 180], "挑战速度")
+    for count in (44, 45, 60):
         enter()
         run("n => testSeat.round(n)", count)
         expect(ui.locator("#count")).to_have_text(f"{count:02}")
-        expect(ui.locator("#playTitle")).to_have_text("挑战通关" if count >= 6 else "挑战结束")
-        expect(ui.locator("#bpm")).to_have_text("10" if count == 10 else "00")
+        expect(ui.locator("#playTitle")).to_have_text("挑战通关" if count >= 45 else "挑战结束")
+        expect(ui.locator("#bpm")).to_have_text("60" if count == 60 else "00")
         ui.locator("#return").click()
 
     ui.locator("#monitor").click()
@@ -174,7 +177,7 @@ def hardware(browser, web, kind):
     check(run("testSeat.requests"), [kind] * 4, "连接次数")
     check(run("testSeat.closed"), 3 if is_usb else 2, "主动清理连接")
     finish(page, errors)
-    print(f"通过 · {kind.upper()} 校准、花瓣、断连重连、超时和 5、6、10 组计分", flush=True)
+    print(f"通过 · {kind.upper()} 校准、花瓣、断连重连、超时和 44、45、60 组计分", flush=True)
 
 
 def main():

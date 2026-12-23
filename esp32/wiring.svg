@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1340" viewBox="0 0 1200 1340" role="img" aria-label="在工位悄悄提肛，惊艳所有人，ESP32-S3 游戏控制器接线速查">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1340" viewBox="0 0 1200 1340" role="img" aria-label="夹缝求生 · 工位提肛音游，ESP32-S3 游戏控制器接线速查">
   <defs>
     <style>
       text {font-family:'Microsoft YaHei','PingFang SC',sans-serif;fill:#152542;font-size:24px}
@@ -23,7 +23,7 @@
   </defs>
   <rect width="1200" height="1340" fill="#eef4f8"/>
   <path d="M52 55 H87" stroke="#008579" stroke-width="6"/>
-  <text x="102" y="62" class="top">程序猿白瑞　 /　工位节奏游戏　 /　控制器 01</text>
+  <text x="102" y="62" class="top">程序猿白瑞　 /　夹缝求生 · 工位提肛音游　 /　控制器 01</text>
   <text x="52" y="130" class="title">ESP32-S3 坐垫接线速查</text>
   <text x="52" y="180" class="muted">断电后接线。按板上的引脚名称接，图中位置只示意连接关系。两种输入可以单用，也可以同时接。</text>
 

@@ -1,0 +1,8 @@
+{
+  "parts": 19,
+  "pairs": 171,
+  "clash_mm3": {},
+  "exploded_clashes_mm3": {},
+  "step_volume_error": -0.0001119,
+  "checks": "Envelope geometry only. No loads, material response, electronics or human tests."
+}

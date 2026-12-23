@@ -1,0 +1,167 @@
+"""BR / Side squeeze pad V1   Units mm, X points to cable end, -Y sensing face.
+CadQuery 2.8 + trimesh. python model.py [output_directory]. Edits only rebuild geometry.
+All sizes around purchased items are working assumptions, not manufacturer tolerances.
+"""
+from pathlib import Path
+import cadquery as cq, json, math, sys, itertools, trimesh, numpy as np
+from cadquery import exporters as xp
+root=Path(sys.argv[1] if len(sys.argv)>1 else 'kit')
+for d in ('print','assembly','scene','check'): (root/d).mkdir(exist_ok=True,parents=True)
+# Main measured parameters. Use total flat film length excluding wire extension,
+# not sales title. Match active patch to your strip. Decrease active area if unsure.
+FL,FW,FT=110.,15.,.40
+ML,MW,MH=16.,9.,4.
+CONTACT=80.; FACE_H=8.; ACT_X=-6.
+# Constraints stop a bad fit rather than silently scaling the purchased parts.
+assert 50<FL<=122 and 5<FW<=17 and .1<=FT<=1.0
+assert 4<=FACE_H<=FW-2 and 42<=CONTACT<=100
+assert -2-FL/2+2<=ACT_X-CONTACT/2 and ACT_X+CONTACT/2<=-2+FL/2-2
+assert 10<=ML<=20 and 6<=MW<=11.0 and 2.5<=MH<=6
+baseZ=3.; foot=2.4; glue=.30; Z=baseZ+foot+glue; mid=Z+9.5
+rack_L=ML+10; rack_W=MW+4.8; rack_H=MH+2.6
+pocket_L=ML+.9; pocket_W=MW+.8; pocket_D=MH+1.
+MX=40.; MZ=Z+1.6+.25; MY=0.
+align=[(x,y) for x in (-54.,12.) for y in (-4.6,4.6)]
+pars={k:v for k,v in list(globals().items()) if isinstance(v,(float,int)) and not k.startswith('_')}
+(root/'check/parameters.json').write_text(json.dumps(pars,indent=2))
+def rect(l,w,h,x,y,z,r=0,top=0):
+ o=cq.Workplane('XY').box(l,w,h,centered=(True,True,False))
+ if r:o=o.edges('|Z').fillet(r)
+ if top:o=o.edges('>Z').fillet(top)
+ return o.translate((x,y,z))
+def yc(l,w,h,x,y,z,r):
+ return cq.Workplane('XY').box(l,w,h).edges('|Y').fillet(r).translate((x,y,z))
+def cylinder(x,y,z,r,h):
+ return cq.Workplane('XY').circle(r).extrude(h).translate((x,y,z))
+def rod(x,y,z,r,l):
+ return cq.Workplane('YZ',origin=(x,y,z)).circle(r).extrude(l)
+def fbox(l,w,h,x,y,z,r):
+ return cq.Workplane('XY').box(l,w,h).edges().fillet(r).translate((x,y,z))
+def move(o,vec):return o.translate(tuple(vec))
+scene=[]; shapes={}; printshapes={}; files={}; rows=[]
+a=cq.Assembly(name='BR_Seat_V1')
+def mesh(o,path):
+ xp.export(o,str(path),tolerance=.035,angularTolerance=.105)
+ t=trimesh.load_mesh(path)
+ if not t.is_watertight:
+  t.update_faces(t.nondegenerate_faces())
+  t.update_faces(t.unique_faces())
+  t.remove_unreferenced_vertices()
+  t.export(path)
+  t=trimesh.load_mesh(path)
+ if not t.is_watertight or not t.is_volume or len(t.split())!=1:
+  raise RuntimeError((str(path),t.is_watertight,t.is_volume,len(t.split())))
+ return t
+def onbed(o,flip):
+ if flip:o=o.rotate((0,0,0),(1,0,0),180)
+ b=o.val().BoundingBox()
+ return o.translate((-(b.xmax+b.xmin)/2,-(b.ymax+b.ymin)/2,-b.zmin))
+def printable(k,filename,o,flip=False):
+ v=onbed(o,flip); path=root/'print'/(filename+'.stl');t=mesh(v,path)
+ # Place the actual triangulated bed face on Z=0. OCC box tolerances can add a few micrometres.
+ t.apply_translation((-t.bounds.mean(axis=0)[0],-t.bounds.mean(axis=0)[1],-t.bounds[0,2]))
+ t.export(path)
+ t=trimesh.load_mesh(path)
+ assert t.is_volume and abs(t.bounds[0,2])<1.e-6
+ printshapes[k]=v;files[k]=filename
+ rows.append(dict(part=k,filename=path.name,mm=t.extents.round(3).tolist(),cc=round(t.volume/1000,3),closed=bool(t.is_volume)))
+def part(k,n,o,group,clr,ex,desc,file=None,flip=False):
+ o=o.clean()
+ assert len(o.solids().vals())==1 and o.val().isValid() and o.val().Volume()>0,k
+ shapes[k]=o
+ mesh(o,root/'scene'/(k+'.stl'))
+ p=[int(clr[i:i+2],16)/255 for i in (1,3,5)]
+ a.add(o,name=k,color=cq.Color(*p))
+ scene.append(dict(id=k,name=n,file=k+'.stl',color=clr,explode=ex,group=group,desc=desc))
+ if file:
+  printable(k,file,o,flip)
+  xp.export(o,str(root/'assembly'/(file+'.step')))
+ print(k,n,round(o.val().Volume(),1),flush=True)
+# Foam and flexible foot. Positive x at rear. 60 mm broad channel.
+part('B0','防滑底片',rect(226,320,3,0,0,0,28),'base','#22394B',[0,0,-19],'3 mm 防滑软片，铺在平整支撑面。背面可加布袋固定，硬件不直接落在椅面。')
+for side,k,n in ((-1,'B1','感应侧承托翼'),(1,'B2','对侧承托翼')):
+ part(k,n,rect(218,126,18,0,side*93,3,25,8),'base','#658C9A',[0,side*30,-7],'两片 18 mm 回弹泡棉分担下压，内侧净距 60 mm。边缘削圆，留出中间软脊的侧向行程。')
+footprint=rect(160,40,foot,0,0,baseZ,11,.55)
+for x,y in align:
+ footprint=footprint.union(cylinder(x,y,baseZ+foot-.1,2,4).edges('>Z').chamfer(.55))
+for y in (-14.5,-5.4,5.4):
+ footprint=footprint.cut(rect(7,2.8,6,72,y,2,1.3))
+part('P1','定位底托',footprint,'core','#23465B',[0,0,0],'柔性底托。四根定位柱配合中梁底孔，后端三个槽穿软带，分别给传感器和马达引线卸力。','01_foot')
+# Open the carrier from below, print top face down. All blind cuts point up in print pose.
+back=rect(134,19,19,-2,0,Z,5).edges('>Z').chamfer(.75)
+for x,y in align:back=back.cut(cylinder(x,y,Z-1,2.30,5.1))
+recess=rect(rack_L+.7,rack_W+.7,rack_H+1.30,MX,0,Z-1,1.7)
+outlet=rect(34,7,6.6,60,0,Z-1)
+back=back.cut(recess.union(outlet))
+part('P2','感应中梁',back,'core','#3E687C',[0,0,57],'一面为贴片平面，底面是马达抽取槽。短槽出口朝椅背。用软料打印，外侧必须再包缓冲层。','02_spine',True)
+# Holder on P1; extra 0.3 under the motor cassette is occupied by the same adhesive as rails.
+tray=rect(rack_L,rack_W,rack_H,MX,0,Z,1.7)
+tray=tray.cut(rect(pocket_L,pocket_W,pocket_D+1,MX,0,Z+1.6,.65).union(rect(12,6.8,pocket_D+1,MX+ML/2+4.5,0,Z+1.6)))
+part('P3','马达托盒',tray,'motor','#F39537',[0,-3,13],'先打印这一件核对马达和焊点。底部留粘接层，顶部软垫消隙。开口和中梁的出线口对齐。','00_motor_fit')
+motor=fbox(ML,MW,MH,MX,0,MZ+MH/2,.45)
+part('M1','091640 马达占位',motor,'motor','#A1AFB8',[0,-3,27],'按型号估计外形，装配前实测金属壳和焊点。驱动、朝向和电压须以实物资料为准。')
+part('M2','马达上垫',rect(ML-1,MW-1,1.05,MX,0,MZ+MH,1.5),'motor','#F6D899',[0,-3,39],'预留约 1 mm 柔性衬垫，避免压线和盖住马达通气孔。按实物选用，保持轻贴合。')
+for s,k,col in [(-1,'W1','#DC5335'),(1,'W2','#172733')]:
+ part(k,'马达线 '+str(1 if s<0 else 2),rod(MX+ML/2,1.4*s,MZ+MH/2,.56,134-MX-ML/2),'motor',col,[0,-3,27],'成对引到椅侧驱动板，根部留松弛，勿沿焊点急折。出线长度仅作示意。')
+# Peelable PET backing and long film on -Y. Flat seat is between x=-64 and x=60.
+part('S1','平整背片',yc(122,.6,17,-2,-9.8,mid,1.5),'sensor','#A1CBC9',[0,-11,57],'裁 0.6 mm 光滑 PET 背片，薄膜整面平贴。阻止打印纹路直接顶在感应区。')
+part('S2','条形压力膜',yc(FL,FT,FW,-2,-10.1-FT/2,mid,1.),'sensor','#20414B',[0,-27,57],'临时按 110 × 15 × 0.4 mm 画出。对准有效区，接线端向后伸直，无硬折，不遮透气口。')
+for j,s in enumerate([-1,1]):
+ part('W'+str(3+j),'传感器线 '+str(j+1),rod(-2+FL/2,-10.85,mid+s*1.27,.55,134-(-2+FL/2)),'sensor','#D99D47' if s>0 else '#385669',[0,-27,57],'端接及出线方向示意，金属插头和硬接头放在承压区之外。')
+# A soft continuous transfer shoe, with zigzag spring and integrated travel stops outside film.
+V=10.1+FT
+part('S3','连续软垫',yc(CONTACT,1.2,FACE_H,ACT_X,-V-.6,mid,.95),'sensor','#F6C684',[0,-42,57],'薄膜上方是连续平整的传力面。裁剪前先核实有效区，避开四周封边，不能在膜面形成局部压点。')
+V+=1.2
+def spring(length,hh,cells=None):
+ # Construct in XY with +Y going toward the outside; mirror in the finished model.
+ wall=1.2;gap=4.;n=cells or round(length/16);w=length/n
+ v=rect(length,wall,hh,0,.6,0,.42).union(rect(length,wall,hh,0,5.8,0,.42))
+ def beam(a,b):
+  x,y=a;u,t=b;d=math.hypot(u-x,t-y);ang=math.degrees(math.atan2(t-y,u-x))
+  return rect(d+.1,.92,hh,0,0,0).rotate((0,0,0),(0,0,1),ang).translate(((x+u)/2,(y+t)/2,0))
+ for i in range(n):
+  x=-length/2+w*i
+  v=v.union(beam((x+.65,.92),(x+w/2,5.48))).union(beam((x+w/2,5.48),(x+w-.65,.92)))
+  # 1.4 nominal gap to the far wall. Tabs don't touch the film.
+  v=v.union(rect(2.2,2.9,hh,x+w/2,2.35,0,.42))
+ return v.clean()
+q=spring(CONTACT,FACE_H).rotate((0,0,0),(1,0,0),180).translate((ACT_X,-V,mid+FACE_H/2))
+part('P4','波形回弹条',q,'sensor','#F1792E',[0,-59,57],'按手绘折线做成柔性肋。两面连续，五处短柱预留 1.4 mm 空隙，压到后刚度增大。实际行程与材料、打印有关。','03_spring')
+V+=6.4
+part('F1','感应侧软翼',fbox(CONTACT+20,5,18,ACT_X,-V-2.5,mid+1,2.3),'skin','#FFB468',[0,-80,57],'5 mm 软泡棉，贴回弹条外平面。边沿磨圆、用弹性布套约束，勿把上下边粘死到主梁。')
+part('F2','对侧软翼',fbox(122,9,18,-2,14,mid,3.5),'skin','#EAA463',[0,36,57],'另一侧固定泡棉作为夹持时的反力面，接触侧只保留软材料。')
+part('F3','圆顶缓冲帽',rect(148,34,12,-2,0,Z+19,16.8,11.5),'skin','#FD8537',[0,3,92],'12 mm 高回弹软泡棉，顶面和端部连续修圆。覆盖梁顶，不与活动侧翼粘连。外加可拆洗弹性布套。')
+printable('T1','00_spring_sample',spring(32,FACE_H,2))
+# The two pegs, recesses and witness slots below have the working dimensions.
+g=rect(34,23,2.4,0,0,0,3)
+for y in (-4.6,4.6):
+ g=g.union(cylinder(-9,y,2.3,2,4).edges('>Z').chamfer(.55))
+ g=g.cut(cylinder(9,y,-1,2.30,6))
+printable('T2','00_peg_test_print_twice',g)
+(root/'check/print.json').write_text(json.dumps(rows,indent=2))
+(root/'scene/scene.json').write_text(json.dumps(dict(parts=scene),ensure_ascii=False,indent=2),encoding='utf-8')
+a.export(str(root/'assembly/BR_Seat_V1.step'))
+# Re-read the published STEP to check transfer, solids, volume and every pair of intersections.
+imported=cq.importers.importStep(str(root/'assembly/BR_Seat_V1.step'))
+n=len(imported.solids().vals());assert n==len(shapes),(n,len(shapes))
+assert all(x.isValid() for x in imported.solids().vals())
+V0=sum(x.val().Volume() for x in shapes.values());V1=sum(x.Volume() for x in imported.solids().vals())
+assert abs(V1-V0)<.01,(V1,V0)
+def volume(o1,o2):
+ a=o1.val().BoundingBox();b=o2.val().BoundingBox()
+ if any(min(getattr(a,i+'max'),getattr(b,i+'max'))-max(getattr(a,i+'min'),getattr(b,i+'min'))<1.e-6 for i in 'xyz'):return 0.
+ return sum(s.Volume() for s in o1.intersect(o2).solids().vals())
+def audit(nodes):
+ bad={}; pairs=0
+ for k,l in itertools.combinations(nodes,2):
+  pairs+=1;vol=volume(nodes[k],nodes[l])
+  if vol>1.e-5:bad[k+'-'+l]=round(vol,4)
+ return pairs,bad
+pairs,bad=audit(shapes)
+opened={p['id']:move(shapes[p['id']],p['explode']) for p in scene}
+epairs,ebad=audit(opened)
+checks=dict(parts=n,pairs=pairs,clash_mm3=bad,exploded_clashes_mm3=ebad,step_volume_error=round(V1-V0,7),checks="Envelope geometry only. No loads, material response, electronics or human tests.")
+print(checks,flush=True)
+(root/'check/geometry.json').write_text(json.dumps(checks,indent=2))
+assert not bad
+

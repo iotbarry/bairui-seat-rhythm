@@ -6,7 +6,7 @@ from seat import Seat,script
 ROOT=Path(__file__).resolve().parent
 ASSETS=ROOT/'public' if getattr(sys,'frozen',False) else ROOT.parent/'public'
 if not ASSETS.exists() or not (ASSETS/'index.html').exists():ASSETS=ROOT/'stub'
-TITLE='在工位悄悄提肛，惊艳所有人'
+TITLE='夹缝求生 · 工位提肛音游'
 ORIGIN='bairui-seat.invalid'
 URL='https://'+ORIGIN+'/index.html'
 CHECK='--check' in sys.argv

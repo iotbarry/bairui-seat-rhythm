@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>在工位悄悄提肛，惊艳所有人 · 程序猿白瑞的工位音游</title>
+<title>夹缝求生 · 工位提肛音游 · 程序猿白瑞</title>
 <meta name="description" content="跟程序猿白瑞飞过三关，两分钟就能跟练。接入 ESP32-S3 坐垫，还可以挑战节奏、看菊花开合，下载电脑软件和完整源码。">
 <meta name="theme-color" content="#080f24">
 <link rel="preload" as="image" href="hero.webp">
@@ -23,7 +23,7 @@ nav a:last-child{color:var(--gold)}nav a:hover{text-decoration:underline;text-un
 nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
 #loader{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:10px;background:#060f20;color:var(--gold);font-size:15px}
 button:disabled{filter:saturate(.4);opacity:.72;cursor:progress}
-h1,h2,p{margin:0}h1{font-size:clamp(35px,4.5vw,64px);letter-spacing:-.045em;line-height:1.24;white-space:nowrap;transform:skew(-5deg);margin:1.8vh 0 2.4vh}h1 em{font-style:normal;color:var(--gold);font-size:1.18em}h2{font-size:clamp(26px,4vw,42px);line-height:1.32;margin:13px 0 12px}
+h1,h2,p{margin:0}h1{font-size:clamp(44px,5.3vw,70px);letter-spacing:-.045em;line-height:1.24;white-space:nowrap;transform:skew(-5deg);margin:1.8vh 0 2.4vh}h1 em{font-style:normal;color:var(--gold);font-size:.61em;letter-spacing:.04em;vertical-align:top}h2{font-size:clamp(26px,4vw,42px);line-height:1.32;margin:13px 0 12px}
 .eyebrow{font-size:12px;font-weight:bold;letter-spacing:.16em;color:var(--gold);display:flex;align-items:center;gap:9px}
 .eyebrow:before{content:'';width:23px;height:14px;background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 8px);transform:skew(-18deg)}
 p{color:var(--note);font-size:clamp(13px,1.53vw,16px)}button{font:inherit;font-weight:bold;cursor:pointer;border:1px solid #587494;outline-offset:4px;border-radius:10px;background:#182e4e;color:var(--white);padding:12px 18px;transition:filter .15s,transform .15s;touch-action:manipulation}button:hover{filter:brightness(1.14)}button:active{transform:translateY(2px)}button:focus-visible{outline:2px solid var(--gold)}
@@ -48,7 +48,7 @@ p{color:var(--note);font-size:clamp(13px,1.53vw,16px)}button{font:inherit;font-w
  nav a{font-size:13px;text-shadow:0 1px 4px #060a1f}
  #scene{margin:auto;width:100%;height:clamp(225px,38vh,475px);max-width:none;box-shadow:none;mask-image:linear-gradient(#000 78%,transparent);-webkit-mask-image:linear-gradient(#000 78%,transparent)}
  #game{width:100%!important;max-width:min(675px,64vh);height:auto!important;position:absolute;top:50%;left:50%;transform:translate(-50%,-39%)}
- h1{font-size:clamp(33px,8.8vw,48px);margin:1vh 0 1.8vh}h1 br{display:none}h1 em{display:block}
+ h1{font-size:clamp(39px,11vw,52px);margin:1vh 0 1.8vh}h1 br{display:none}h1 em{display:block}
  #home .actions{margin:14px 0}.actions button{padding:11px 17px}#device{margin-top:12px;padding-top:13px}#home .sub{margin:8px 0}
 }
 @media(max-aspect-ratio: 1/1) and (min-width:500px){
@@ -69,26 +69,111 @@ p{color:var(--note);font-size:clamp(13px,1.53vw,16px)}button{font:inherit;font-w
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 @media(max-height:680px) and (min-width:681px){h1{font-size:36px}aside{padding-block:14px}.actions{margin:14px 0}#stats{margin:14px 0}}
+</style><style>#browButton{cursor:pointer;font-weight:750;color:#9ff8df;border:1px solid #55cdb6;background:#0a3038;white-space:nowrap;letter-spacing:0}
+#home #browButton{border-radius:14px;font-size:17px;text-align:left;padding:12px 18px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:5px;margin:0 0 11px}
+#home #browButton::after{content:'皱眉跟拍  ↗';font-size:13px;color:#e1fff7;font-weight:500}
+#browButton.brActive{color:#fff0cc;border-color:#ffbf56;background:#48321a}
+#scene #browButton{position:absolute;bottom:10.3%;left:50%;transform:translateX(-50%);font-size:13px;padding:6px 14px;border-radius:3em;z-index:3;line-height:1.3}
+#stage header{z-index:6}
+#stage nav #browButton{font-size:.91em;height:2.6em;padding:0 .65em}
+#browButton:hover{filter:brightness(1.18)}
+#browPanel{color:#eff8ff;background:#0d202e;box-shadow:0 20px 80px #0008;border:1px solid #395869;padding:20px;border-radius:22px;position:fixed;inset:0;margin:auto;max-height:94dvh;width:min(388px,94vw);overflow:auto;text-align:left;font:15px/1.5 "Microsoft Yahei UI",sans-serif;letter-spacing:0;box-sizing:border-box;touch-action:pan-y;overscroll-behavior:contain}
+#browPanel:not([open]),#browPanel [hidden]{display:none!important}
+#browPanel::backdrop{background:#010916c9;backdrop-filter:blur(5px)}
+#browPanel *{box-sizing:border-box}
+#browPanel .brTop,#browPanel .brActions,#brTune{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#browPanel strong{font-size:21px}
+#browPanel button{width:auto;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid #395969;cursor:pointer;background:#173245;color:white;font:600 15px/1.25 inherit;font-family:inherit;font-size:15px;padding:12px 16px;min-height:40px;letter-spacing:0;box-shadow:none;text-shadow:none;margin:0}
+#browPanel #brClose{width:34px;min-height:34px;padding:0;font-size:24px;background:transparent;border:none}
+#browPanel #brGo{background:#78f2cf;color:#062527;flex:1;font-weight:800}
+#browPanel #brGo:disabled{opacity:.54}
+#browPanel .brView{height:clamp(112px,26dvh,228px);position:relative;overflow:hidden;border-radius:15px;margin:12px 0 16px;background:radial-gradient(circle at 50% 44%,#215458,#081827 75%);isolation:isolate}
+#brFeed{height:100%;width:100%;display:block;object-fit:contain;transform:scaleX(-1)}
+#brIcon{position:absolute;left:31%;width:38%;height:56%;top:15%;color:#86ffe0}
+.brVideo #brIcon{display:none}
+#brTag{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);border-radius:20px;padding:4px 12px;color:#fff;background:#00161bcc;white-space:nowrap;font-size:12px}
+#brPower{color:#86ffdc;font-weight:700;font-variant-numeric:tabular-nums}
+#browPanel .brBar{position:relative;border-radius:8px;height:9px;margin:9px 0;background:#314455}
+#brFill{height:100%;border-radius:8px;background:linear-gradient(90deg,#32b99e,#8afacc);width:0}
+#brMark{position:absolute;width:3px;height:17px;border-radius:4px;background:white;top:-4px;left:52%;display:none}
+#browPanel[data-step=trial] #brMark{display:block}
+#browPanel #brInfo{font-size:14px;line-height:1.55;color:#deeffa;margin:12px 0;text-align:left}
+#brTune{font-size:13px;margin:14px 0;color:#bcd6e0}
+#brTune input{min-width:0;flex:1;accent-color:#73efcf;touch-action:none}
+#browPanel small{display:block;color:#a3b9c8;margin-top:13px;font-size:12px;line-height:1.6}
+@media(max-width:460px){#stage nav #browButton{font-size:11px;padding:0 5px}#stage nav{gap:5px}#stage .score{font-size:11px;gap:2px}#stage #device{font-size:11px;padding:0 5px}#browPanel{padding:16px}#stage #device i{display:none}}
+@media(max-width:365px){#stage .score .cup,#stage .score #record,#stage .score .sep{display:none}#stage .square{width:26px}}
+
+#brPortrait{--edge:#68ffdf;--arc:0%;box-sizing:border-box;display:block;aspect-ratio:1;position:relative;margin:0;pointer-events:none;isolation:isolate;border-radius:50%;padding:3px;background:conic-gradient(var(--edge) var(--arc),#315666 var(--arc));box-shadow:0 0 0 1px #061d30,0 0 13px #35f8d63b;z-index:4}
+#brPortrait[data-feel=tight]{--edge:#ffdb76;box-shadow:0 0 0 1px #57340f,0 0 14px #ffb10060}
+#brPortrait[data-feel=away]{--edge:#ffad90;background:#c57460}
+#brPortrait .brLens{box-sizing:border-box;display:block;position:relative;width:100%;height:100%;overflow:hidden;border:1px solid #001c24;border-radius:50%;background:#0a1e26;isolation:isolate}
+#brPortrait #brFeed{position:absolute;display:block;max-width:none;max-height:none;object-fit:cover;transform:scaleX(-1);margin:0;pointer-events:none}
+#brPortrait #brMood{position:absolute;bottom:-.98em;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;padding:.28em .57em;border:1px solid var(--edge);border-radius:2em;background:#081a27f7;color:var(--edge);font:bold var(--brSize,12px)/1.12 "Microsoft Yahei UI",sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;box-shadow:0 2px 5px #0007}
+#brMood:before{content:"";display:inline-block;vertical-align:.12em;background:currentColor;width:.5em;height:.5em;margin-right:.35em;border-radius:50%}
+#scene #brPortrait{position:absolute;top:1.15%;left:50%;width:18.8%;transform:translateX(-50%);--brSize:clamp(10px,1.55dvh,20px)}
+#browPanel .brView #brPortrait{display:none}
+#browPanel.brVideo .brView{display:grid;place-items:center}
+#browPanel.brVideo .brView #brPortrait{display:block;height:calc(100% - 42px);position:absolute;top:6px;left:50%;transform:translateX(-50%)}
+#browPanel .brView #brMood{display:none}
+#browPanel[data-step=trial] .brView #brMood{display:block;bottom:-2.1em}
+#browPanel[data-step=trial] #brTag{display:none}
+#brClose{position:static!important;margin-left:auto!important}
+#machine.brSelfie{grid-template-rows:minmax(0,1fr) clamp(134px,31%,340px)}
+#machine.brSelfie #live{grid-template-rows:100%;min-height:0}
+#live .brPetal{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;container-type:size;min-width:0}
+#live .brPetal #brPortrait{flex:none;height:min(43cqh,84cqw);margin-top:3cqh;--brSize:clamp(10px,6.1cqh,17px)}
+#live .brPetal #flower{height:36cqh;width:36cqh;max-width:90%;margin:7cqh 0 0;flex:none;object-fit:contain}
+#live .brPetal div{display:flex;justify-content:center;gap:.3em;align-items:center;min-width:0;line-height:1;font-size:clamp(10px,min(5.7cqh,9cqw),17px)}
+#live .brPetal div strong{font-size:1em}
+@media(max-height:480px) and (orientation:landscape){
+ #machine.brSelfie{grid-template-rows:minmax(0,1fr) min(38%,140px)}
+ #live .brPetal #flower{margin-top:11cqh;height:40cqh;width:40cqh}
+ #live .brPetal div{display:none}
+}
+
+#live .bay #desk{display:block;object-fit:contain;image-rendering:auto;max-width:68%;height:99%;width:auto;aspect-ratio:1}
+#machine:not(.brSelfie){grid-template-rows:minmax(0,1fr) clamp(128px,27%,328px)}
+#live{grid-template-rows:100%;min-height:0}
+@media(max-aspect-ratio:1/1){
+ #live .bay #desk{max-width:100%;height:auto;width:100%;max-height:74%}
+ #live{grid-template-columns:1.12fr 1fr 1.18fr;padding-right:2%}
+ #live .bay:first-child div{gap:0}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #machine:not(.brSelfie){grid-template-rows:minmax(0,1fr) 28%}
+}
+</style><style>
+#home .actions{gap:8px;margin:12px 0}
+#home .actions button{padding-block:clamp(8px,1.12vh,14px)}
+#home #rush:after{content:"▶";font-size:19px;transform:none;width:auto;height:auto;border:0}
+#home #follow small{font-size:12px}
+#game{display:block}
+body.hand #game,body.hand #handTap{touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#handTap{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);line-height:1.1;border-radius:30px;padding:9px 19px;background:#ffda70;color:#261703;border:2px solid #fff2bb;font-weight:bold;font-size:clamp(13px,2dvh,18px);white-space:nowrap;z-index:3}
+#handTap.held{background:#82ffe5;color:#073443;box-shadow:0 0 20px #4fffffaa}
+#handTap[hidden]{display:none}
 </style></head>
 <body><main>
-<div id="scene"><canvas width="900" height="1600" id="game" aria-label="工位节奏挑战画面"></canvas>
+<div id="scene"><canvas width="900" height="1600" id="game" aria-label="夹缝求生 · 工位提肛音游画面"></canvas>
 <div id="loader" role="status"><span id="loadText">正在准备赛道…</span><button id="retry" hidden>重新加载</button><noscript>请在浏览器中启用 JavaScript 体验游戏。</noscript></div>
 <div id="pauseMask" hidden><div class="eyebrow" id="why">已暂停</div><h2>放松一下</h2><button id="resume" class="primary">继续</button><button id="quit">回到首页</button></div>
-<div id="tool"><button id="smallPause">暂停</button><button id="smallMute">静音</button><button id="smallHome">首页</button></div></div>
+<button id="handTap" hidden>按住画面或空格</button><div id="tool"><button id="smallPause">暂停</button><button id="smallMute">静音</button><button id="smallHome">首页</button></div></div>
 <aside>
 <section id="home">
 <nav aria-label="作品导航">
-<a href="https://bairui-world.vercel.app/#inventions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h18"/></svg>白瑞的作品</a>
+<a href="https://bairui.iot-time.com/#inventions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h18"/></svg>白瑞的作品</a>
 <a href="./downloads/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>软件下载与源码</a>
 </nav>
-<h1>在工位悄悄提肛<br><em>惊艳所有人</em></h1>
-<p>两分钟，飞过三关。花合时轻轻上提，花开时彻底放松。正常呼吸，不舒服就停。</p>
+<h1>夹缝求生<br><em>工位提肛音游</em></h1>
+<p>开场就冲刺。金条到线时按住，变绿松手。两分钟 60 组，命中 45 组通关。</p>
 <div class="actions">
-<button id="follow" class="primary" disabled><span>跟着练<small>无需设备，跟着动画和口令练习</small></span></button>
-<button id="challenge" disabled><span>游戏挑战<small id="goHint">先用 USB 或蓝牙连接坐垫</small></span></button>
+<button id="rush" class="primary" disabled><span>极速挑战<small>空格或触屏 · 156 → 180 BPM</small></span></button>
+<button id="follow" disabled><span>跟着练<small>无需设备，跟着动画和口令练习</small></span></button>
+<button type="button" id="browButton" aria-pressed="false" data-assets="brow/">摄像头模式</button><button id="challenge" disabled><span>坐垫挑战<small id="goHint">先用 USB 或蓝牙连接坐垫</small></span></button>
 </div>
 <div class="sub"><button id="monitor" disabled>菊花开合</button><button id="guideBtn" aria-controls="rules" aria-expanded="false">玩法说明</button></div>
-<div id="rules" hidden>金条到线时轻提，松开提示出现就放松。小白、达人、狂魔三关共 10 组，起落都踩准才记一组。命中 6 组就能通关，力量大小不加分。跟练不计分。<br>开关垫请放桌上用手试按。连续压力片须校准后再玩，换坐姿也可能触发。</div>
+<div id="rules" hidden>极速挑战按住空格或画面，松手也要踩准。摄像头用皱眉，坐垫用压力信号。跟着练保留慢速口令，不计分。正常呼吸，不舒服就停。<br>开关垫请放桌上用手试按。连续压力片须校准后再玩，换坐姿也可能触发。</div>
 </section>
 <section id="player" hidden>
 <div class="eyebrow" id="playMode"></div><h2 id="playTitle"></h2>
@@ -100,5 +185,228 @@ p{color:var(--note);font-size:clamp(13px,1.53vw,16px)}button{font:inherit;font-w
 <div id="device"><span id="status">未连接设备</span><button class="bare" id="connect">连接坐垫</button></div>
 <div id="msg" hidden role="status"></div><p class="safety">坐垫信号只反映受压变化，不能判断肌肉收缩。<br>读数仅在本机显示，关掉网页后不保留。</p>
 </aside>
-</main><audio id="song" preload="metadata" src="game.mp3"></audio>
+</main><audio id="song" preload="metadata" src="game.mp3"></audio><script>// Local-only brow controller. No recording, persistence, audio, or network inference.
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), trigger=$('browButton'), monkey=!!$('machine');
+const path=new URL(trigger.dataset.assets,document.baseURI).href;
+const panel=document.createElement('dialog');
+panel.id='browPanel';panel.setAttribute('aria-labelledby','browTitle');
+panel.innerHTML=`
+<div class="brTop"><strong id="browTitle">摄像头模式</strong><button id="brClose" aria-label="关闭摄像头">×</button></div>
+<div class="brView"><video id="brFeed" autoplay muted playsinline></video><div class="brGuide"></div>
+<svg viewBox="0 0 120 90" id="brIcon" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M19 20L48 33M101 20L72 33M28 46H41M79 46H92M42 72Q60 60 78 72"/></svg>
+<span id="brTag">仅在本机识别</span></div>
+<div class="brTop"><b id="brStep">眉头一皱，游戏就动</b><output id="brPower">0%</output></div>
+<div class="brBar"><div id="brFill"></div><i id="brMark"></i></div>
+<p id="brInfo" role="status"></p>
+<label id="brTune" hidden>触发门槛 <input aria-label="皱眉触发门槛" id="brThreshold" type="range" min="25" max="85" value="52"><span id="brValue">52%</span></label>
+<div class="brActions"><button id="brReset" hidden>重测</button><button id="brGo">开启摄像头</button></div>
+<small>画面不上传、不保存，不开麦克风。只模拟用力表情，不测肌力。关闭或切到后台即停用。</small>`;
+document.body.append(panel);
+const v=$('brFeed'), go=$('brGo'), info=$('brInfo'), step=$('brStep'), tag=$('brTag');
+// Reuse the camera's single video element for a mirrored live view. No screen capture.
+const view=v.parentElement, chip=document.createElement('figure'),flowerBay=monkey?$('flower').parentElement:null;
+chip.id='brPortrait';chip.setAttribute('aria-label','我的实时表情');
+chip.innerHTML='<span class="brLens"></span><figcaption id="brMood">定位中</figcaption>';
+view.prepend(chip);chip.firstElementChild.append(v);
+const badge=$('brMood');
+let crop=null;
+function movePortrait(live){
+ const mount=live?(flowerBay||$('scene')):view;
+ if(mount!==chip.parentElement){
+  mount.prepend(chip);
+  if(stream&&v.srcObject)v.play().catch(()=>{});
+ }
+ if(monkey){flowerBay.classList.toggle('brPetal',live);$('machine').classList.toggle('brSelfie',live)}
+ if(!live){crop=null;chip.removeAttribute('data-feel');badge.textContent='定位中';v.removeAttribute('style')}
+}
+function frameFace(face){
+ const w=v.videoWidth,h=v.videoHeight;
+ if(!w||!h)return;
+ const side=Math.min(w,h);
+ let d=side,x=w/2,y=h/2;
+ if(face){
+  const head=Math.max((face[152].y-face[10].y)*h,(face[454].x-face[234].x)*w);
+  d=Math.max(.33*side,Math.min(side,head*1.44));
+  x=(face[234].x+face[454].x)*w*.5;
+  y=(face[10].y+face[152].y)*h*.5;
+ }
+ if(!crop)crop=[x,y,d];
+ const smooth=face?.2:.12;
+ [x,y,d]=[x,y,d].map((a,i)=>crop[i]+(a-crop[i])*smooth);
+ crop=[x,y,d];x=Math.min(w-d/2,Math.max(d/2,x));y=Math.min(h-d/2,Math.max(d/2,y));
+ // Video mirrors about its own center, so place the reflected crop under the lens.
+ v.style.width=(100*w/d)+'%';v.style.height=(100*h/d)+'%';
+ v.style.left=(50-100*(w-x)/d)+'%';v.style.top=(50-100*y/d)+'%';
+}
+function portraitState(){
+ if(phase!=='play'&&phase!=='trial')return;
+ const value=lost?0:Math.round(level*100);
+ const state=lost?'away':down?'tight':'rest';
+ const message=lost?'未检测到人脸':(down?'皱眉':'放松')+' '+value+'%';
+ if(badge.textContent!==message)badge.textContent=message;
+ if(chip.dataset.feel!==state)chip.dataset.feel=state;
+ chip.style.setProperty('--arc',value+'%')
+}
+
+let phase='off',stream=null,engine=null,session=0,raf=0,prev=-1,stamp=0,lastFrame=0;
+let down=false,armed=false,hits=0,level=0,limit=.52,seen=0,lost=0,pausedForFace=false;
+let samples=[],base=0,span=0,since=0,api={};
+const msg=monkey?'皱眉跳一次，放松后再皱眉。':'金条到线时皱眉，变绿就松眉。';
+const clamp=x=>Math.max(0,Math.min(1,x));
+function paint(x){
+ const pct=Math.round(100*clamp(x))+'%';
+ $('brPower').value=pct;$('brFill').style.width=pct;
+}
+function clear(){level=hits=0;armed=down=false;paint(0)}
+function setPhase(next,title,text,label=''){
+ phase=next;panel.dataset.step=next;step.textContent=title;info.textContent=text;
+ go.hidden=!label;go.disabled=false;go.textContent=label;
+ $('brReset').hidden=!['strong','strongWait','trial'].includes(next);
+ $('brTune').hidden=next!=='trial';
+}
+function halt(reason=''){
+ const wasLive=phase==='play';++session;cancelAnimationFrame(raf);phase='off';
+ stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;movePortrait(false);
+ engine?.close();engine=null;panel.classList.remove('brVideo');clear();
+ panel.close();trigger.classList.remove('brActive');trigger.textContent='摄像头模式';
+ trigger.title='用皱眉控制游戏';trigger.setAttribute('aria-pressed','false');
+ if(wasLive)api.stop(reason);
+}
+function fail(text){
+ halt(text);
+ if(document.hidden)return;
+ tag.textContent='未使用摄像头';setPhase('error','暂时无法识别',text,'重试');panel.showModal();
+}
+async function load(){
+ const {FaceLandmarker,FilesetResolver}=await import(path+'vision.js');
+ const files=await FilesetResolver.forVisionTasks(path.replace(/\/$/,''));
+ return FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:path+'face.task',delegate:'CPU'},
+ runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,minFacePresenceConfidence:.62});
+}
+function calibrate(){
+ clear();samples=[];since=seen=0;tag.textContent='单人正对镜头';
+ setPhase('rest','01  自然放松','眉毛放松，保持正脸约 1.5 秒。请让眉毛清晰可见。');
+}
+async function start(){
+ const id=++session;api.disconnect();
+ if(!navigator.mediaDevices?.getUserMedia)return fail('请用最新版 Chrome、Edge 或系统浏览器打开安全网页，或使用电脑版。');
+ setPhase('wait','正在准备','请允许使用摄像头。首次加载识别文件可能需要一点时间。');
+ try{
+ const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:25}},audio:false});
+ if(session!==id){media.getTracks().forEach(t=>t.stop());return}
+ stream=media;
+ stream.getVideoTracks()[0].onended=()=>{if(session===id)fail('摄像头连接中断，请检查后重试。')};
+ v.muted=true;v.srcObject=media;await v.play();
+ if(session!==id)return;
+ frameFace(null);panel.classList.add('brVideo');tag.textContent='画面仅自己可见';step.textContent='正在加载眉部识别';
+ info.textContent='保持正脸，识别就绪后先自然放松。';
+ const model=await load();
+ if(session!==id){model.close();return}
+ engine=model;prev=-1;stamp=0;lastFrame=performance.now();lost=0;pausedForFace=false;
+ calibrate();raf=requestAnimationFrame(loop);
+ }catch(e){
+ if(id!==session)return;
+ const tips={NotAllowedError:'摄像头权限未开启。请在浏览器或系统隐私设置中允许摄像头。',NotFoundError:'没有找到摄像头，请检查连接。',NotReadableError:'摄像头被占用，请关闭其他使用它的应用。'};
+ fail(tips[e.name]||'识别文件加载失败，请检查网络或更新浏览器再试。');
+ }
+}
+function measure(result){
+ const face=result.faceLandmarks?.[0],blend=result.faceBlendshapes?.[0]?.categories;
+ if(!face||!blend)return null;
+ const dist=(a,b)=>Math.hypot(face[a].x-face[b].x,(face[a].y-face[b].y)*v.videoHeight/v.videoWidth);
+ const eyes=dist(33,263),ratio=dist(33,1)/dist(263,1);
+ if(eyes<.105||ratio<.54||ratio>1.86||face[10].y<-.06)return null;
+ frameFace(face);
+ const b=Object.fromEntries(blend.map(x=>[x.categoryName,x.score]));
+ const l=b.browDownLeft,r=b.browDownRight;
+ // Inner brow spacing and lid clearance relative to eye distance supplement the two brow-down scores.
+ const geom=(dist(107,336)+.5*(dist(107,133)+dist(336,362)))/eyes;
+ const score=.35*(l+r)+.3*Math.min(l,r)+1.35*(.52-geom);
+ return Number.isFinite(score)?score:null;
+}
+function sample(raw,t){
+ if(raw===null){
+   seen=since=0;samples=[];tag.textContent='请正对镜头';
+   if(!lost)lost=t;frameFace(null);portraitState();
+   if(phase==='trial')go.disabled=true;
+   if(phase==='play'&&t-lost>=380&&!pausedForFace){
+     pausedForFace=true;clear();api.lost();api.frame(0,false,false);
+   }
+   if(phase!=='play')clear();
+   if(t-lost>25000)fail('长时间没有识别到正脸，摄像头已关闭。');
+   return;
+ }
+ if(lost){if(phase==='play'&&down&&!pausedForFace&&t-lost>=170){api.lost();clear();api.frame(0,false,false)}lost=0}
+ pausedForFace=false;seen++;
+ if(phase==='rest'||phase==='strong'){
+   const rest=phase==='rest',duration=rest?1450:1180;
+   if(!since)since=t;
+   const elapsed=t-since;
+   if(elapsed>320)samples.push(raw);
+   paint(elapsed/duration);tag.textContent=rest?'放松眉头':'两眉向中间靠拢';
+   if(elapsed<duration||samples.length<7)return;
+   samples.sort((a,b)=>a-b);
+   const mid=samples[Math.floor(samples.length*(rest?.5:.65))];
+   if(rest){
+     base=mid;clear();setPhase('strongWait','02  轻轻皱眉','像在想一道难题，眉头向中间靠拢。做好表情后点下方按钮。','我已皱眉，采样');
+   }else{
+     span=mid-base;clear();
+     if(span<.042)setPhase('strongWait','再试一次','两次差别太小。请勿低头，眉头略向下、向中间靠拢。也可以重测放松状态。','再次采样');
+     else{setPhase('trial','03  试试收放',msg+' 绿条越过白线触发，放松后即可开始。',monkey?'开始跑酷':'开始节奏挑战');go.disabled=true;}
+   }
+   return
+ }
+ if(phase==='strongWait'){tag.textContent='保持皱眉再采样';paint((raw-base)*2);return}
+ if(phase!=='trial'&&phase!=='play')return;
+ const x=clamp((raw-base)/span);
+ level+=(x-level)*.64;
+ let changed=false;
+ if(down?level<limit*.52:armed?level>=limit:level<limit*.52){
+   if(++hits>=2){hits=0;if(!armed&&!down)armed=true;else{down=!down;armed=!down;changed=true}}
+ }else hits=0;
+ portraitState();
+ if(phase==='trial'){
+   paint(level);tag.textContent=down?'皱眉 · 已触发':armed?'放松 · 已就绪':'请先放松';
+   go.disabled=!armed||level>=limit*.62||seen<3;
+ }else api.frame(level,down,changed);
+}
+function loop(t){
+ if(!engine)return;
+ try{
+ if(t-lastFrame>3200)return fail('摄像头画面已中断，请重新打开。');
+ if(t-stamp>=40&&v.readyState>=2&&prev!==v.currentTime){
+   prev=v.currentTime;stamp=lastFrame=t;
+   sample(measure(engine.detectForVideo(v,t)),t);
+ }else if(t-lastFrame>420)sample(null,t);
+ if(engine)raf=requestAnimationFrame(loop);
+ }catch(e){fail('画面识别中断，请重新打开摄像头。')}
+}
+go.onclick=()=>{
+ if(phase==='intro'||phase==='error')return start();
+ if(phase==='strongWait'){
+   if(!seen){info.textContent='请先正对镜头。';return}
+   since=0;samples=[];setPhase('strong','02  保持皱眉','保持约一秒，正常呼吸。');return
+ }
+ if(phase==='trial'&&armed&&!lost){
+   phase='play';movePortrait(true);portraitState();panel.close();trigger.classList.add('brActive');trigger.textContent='关闭摄像头';
+   trigger.title='关闭摄像头';trigger.setAttribute('aria-pressed','true');api.play();
+ }
+};
+$('brThreshold').oninput=e=>{limit=e.target.value/100;$('brValue').textContent=$('brMark').style.left=e.target.value+'%';clear();go.disabled=true};
+$('brReset').onclick=calibrate;
+$('brClose').onclick=()=>halt();panel.oncancel=e=>{e.preventDefault();halt()};
+trigger.onclick=()=>{
+ if(phase==='play'){halt('已关闭摄像头');return}
+ if(panel.open)return;
+ api.prepare();tag.textContent='仅在本机识别';
+ setPhase('intro',monkey?'皱眉，起跳！':'用眉毛踩节拍',msg+' 先放松，再轻皱眉，按你的表情幅度校准。开启后将断开坐垫。','开启摄像头');
+ panel.showModal();
+};
+
+addEventListener('pagehide',()=>halt());document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase!=='off')halt('已切换到后台，摄像头已关闭')});
+window.Brow={bind(callbacks){api=callbacks},stop:halt,get active(){return phase==='play'},get open(){return panel.open},get level(){return level},get down(){return down}};
+})();
+</script>
 <script src="stage.js"></script><script src="pad.js"></script><script src="judge.js"></script><script src="game.js"></script></body></html>

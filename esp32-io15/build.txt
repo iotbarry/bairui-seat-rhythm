@@ -1,0 +1,9 @@
+﻿夹缝求生 · ESP32-S3 · 1.1
+Arduino-ESP32 3.3.12
+esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,FlashSize=16M,FlashMode=dio,PSRAM=disabled,PartitionScheme=huge_app,UploadMode=default
+
+使用 Arduino CLI，在本目录运行
+arduino-cli compile --fqbn esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,FlashSize=16M,FlashMode=dio,PSRAM=disabled,PartitionScheme=huge_app,UploadMode=default --export-binaries SeatRhythm
+
+本次公开构建将编译工具引用的本地路径映射为通用名称。因此不同构建环境、时间和调试信息可能产生不同的文件校验值。
+预编译合并文件取本次编译器生成的完整镜像，移除了应用程序末尾以后的空白填充。

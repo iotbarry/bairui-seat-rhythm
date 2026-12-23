@@ -130,7 +130,7 @@
     }
     for (let i = 0; i <= 6000; i++) {
       simulatedTime = i / 50;
-      const down = Rhythm.notes.some(([start, end], n) =>
+      const down = Rush.notes.some(([start, end], n) =>
         n < hitCount && simulatedTime >= start + .08 && simulatedTime < end + .08);
       await sample(down);
     }

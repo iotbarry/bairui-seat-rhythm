@@ -1,62 +1,52 @@
-# 在工位悄悄提肛，惊艳所有人
+# 夹缝求生 · 工位提肛音游
 
-别人拿键盘敲节奏，我给办公椅装了个按键。上班没带坐垫？点开网页，一样能跟着飞两分钟。
+别人用空格键打节奏，我把空格键装到了办公椅上。
 
-[在线体验](https://bairui-world.vercel.app/seat/) · [电脑软件下载与硬件资料](https://bairui-world.vercel.app/seat/downloads/) · [发行版](https://github.com/iotbarry/bairui-seat-rhythm/releases/latest) · [程序猿白瑞的作品](https://bairui-world.vercel.app/#inventions)
+[在线玩一局](https://bairui.iot-time.com/seat/) · [小猿快跑](https://bairui.iot-time.com/seat/monkey/) · [下载 Windows 版](https://github.com/iotbarry/bairui-seat-rhythm/releases/latest) · [白瑞的世界](https://bairui.iot-time.com/seat/downloads/?v=pad11#hardware)
 
-![工位音游第一关，跟随花瓣开合，飞过云端赛道](web/downloads/seat-preview.webp)
+![夹缝求生游戏画面](web/downloads/seat-preview.webp)
 
-## 怎么玩
+## 先玩一局
 
-- **跟着练**　不需要设备。花合轻提，花开放松。自然呼吸，不舒服就停下。跟练没有分数。
-- **菊花开合**　未连接时可以看演示。连接坐垫并校准后，花瓣跟随按键或相对压力变化。
-- **游戏挑战**　金条到线时触发，结束时松开。起落都对才算一组。十组里命中六组过关，力度不加分。
+- **极速挑战**　金条到线时按住，结束时松开。两次都踩准才算命中一组。每关 20 组，三关共 60 组，命中 45 组通关。提肛小白、提肛达人、提肛狂魔依次为每分钟 156、168、180 拍。
+- **跟着练**　不需要设备，花合时夹紧，花开时放松。两分钟不计分，自然呼吸，不舒服就停。
+- **摄像头模式**　按[摄像头说明](CAMERA.txt)分别采集放松和皱眉的表情，再用皱眉代替按键。识别在本机进行。不开摄像头也能用空格或触屏玩。
+- **小猿快跑**　夹紧起跳，放松后才能再跳一次。也可以按空格、点屏幕或者皱眉。
 
-| 关卡 | 配乐速度 | 玩法 |
-|---|---|---|
-| 提肛小白 | 90 BPM | 跟着提示找准开始和松开的时机 |
-| 提肛达人 | 120 BPM | 注意长短变化，中途还有一场临时会议 |
-| 提肛狂魔 | 150 BPM | 跟着画面走，不用每拍都按 |
+## 把办公椅变成游戏手柄
 
-## 怎么连接
+| 要做什么 | 直接下载 | 看源码和说明 |
+| --- | --- | --- |
+| 一盘打印坐垫中芯 | [完整打印包](https://github.com/iotbarry/bairui-seat-rhythm/releases/download/v1.1.0/seat-3d.zip) · [可编辑 3MF](https://github.com/iotbarry/bairui-seat-rhythm/releases/download/v1.1.0/seat-3d.3mf) | [打样与装配](hardware/) · [修改尺寸](hardware/03_改尺寸/) |
+| 给 ESP32-S3 接 3.3 V 压力模块 | [实机源码与固件 1.1](https://github.com/iotbarry/bairui-seat-rhythm/releases/download/v1.1.0/seat-s3-io15.zip) | [AO 接 IO15，DO 接 IO16](esp32-io15/README.txt) · [原始源码](esp32-io15/SeatRhythm/) |
+| 继续使用 IO4、IO5 接线 | [旧版 1.0 套件](https://github.com/iotbarry/bairui-seat-rhythm/releases/download/v1.1.0/seat-s3.zip) | [接线图](esp32/wiring.svg) · [旧版说明](esp32/README.txt) |
 
-第一次使用 ESP32-S3 请先读[接线与写入说明](esp32/README.txt)和[接线图](esp32/wiring.svg)。写入前先备份，并核对自己的板型。游戏不会自动刷写硬件。
+![拓竹 A1 一盘四个装配件、三个试片](hardware/seat-plate.webp)
 
-1. 用电脑上的新版 Chrome 或 Edge 打开[连接坐垫](https://bairui-world.vercel.app/seat/?connect=1)。也可以使用 Windows 版。
-2. 插入 USB 数据线并选择对应串口，或者从蓝牙列表中选择 `BaiRui-Seat`。一次用一种连接方式。
-3. 根据实际接线选择开关或连续压力，按提示校准。校准后尝试「菊花开合」，确认信号正常再进行挑战。
+拓竹 A1，0.4 mm 喷嘴，TPU 95A。四个装配件和三个试片同盘，切片预计用料 46.65 克，耗时 3 小时 48 分钟。模型还没有实印、试坐或验证承重，先做桌面测试，别直接坐在裸露中芯上。
 
-XSENTEL 蜘蛛网薄膜是开关，只有按下和松开，坐上去可能一直导通。建议先放桌上用手试按。连续变化需要另配合适的压敏电阻片。姿势、重心都会影响读数，坐垫无法确认肌肉动作或测量肌力。
+1. 根据模块选对版本，确认开发板型号和分区，写入前做好备份。旧版写入工具仅供 1.0 使用。
+2. 用电脑上的 Chrome 或 Edge 打开[连接坐垫](https://bairui.iot-time.com/seat/?connect=1)，或启动 Windows 版。选择 USB 串口或蓝牙设备 `BaiRui-Seat`。
+3. 选择对应的信号类型，按提示校准。先看“菊花开合”能否随按压和松开变化，再开始挑战。蓝牙默认无配对密码，仅在可信环境中使用。
 
-读数仅在本机处理。蓝牙没有配对密码，请在可信环境内开启，或按接线说明切换为仅 USB。软件已用模拟信号检查，真实坐垫与开发板尚未联调。
+**已验证的部分**　1.1 源码在原 ESP32-S3 实机上使用过，USB 和蓝牙同时收到的 1,636 帧数据逐条一致。公开固件从同一份源码重新编译，去掉了本机目录信息，尚未上板复测。当前只支持压力信号输入，暂不支持马达回振。
 
-## 本地运行网页版
+两线蜘蛛网开关膜只能报告通断，持续坐压时可能一直导通。它没有 AO、DO 输出。姿势和重心都会影响压力，坐垫和皱眉都无法确认实际肌肉动作或肌力。
 
-在项目根目录运行以下命令，然后用浏览器访问 [http://localhost:8000/](http://localhost:8000/)。
+## 自己改一改
+
+在仓库根目录运行以下命令，用浏览器打开 [本地游戏](http://localhost:8000/)。
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-静态网页不需要安装其他依赖。对外部署请使用 HTTPS。网页的下载链接默认指向个人网站，替换成自己的地址即可独立托管。部分浏览器只支持跟练。
+[网页版](web/) · [桌面版制作说明](DESKTOP.md) · [小猿快跑](monkey-run/) · [网页与判分自测](tests/README.md) · [摄像头说明](CAMERA.txt)
 
-## 目录
+网页本地试玩无需连接硬件。对外托管请使用 HTTPS。报告问题时，请说明系统、浏览器、模式和复现步骤，不要上传身体数据或设备标识。
 
-| 文件 | 内容 |
-|---|---|
-| [web](web/) | 网页版、动画、音轨、蓝牙和串口连接、下载页 |
-| [DESKTOP.md](DESKTOP.md) | 制作电脑版和重新编曲的说明 |
-| [host](host/) 和 [public](public/) | Windows 程序及其内嵌游戏画面 |
-| [esp32](esp32/) | 固件、接线图、写入工具和 ESP32-S3 程序 |
-| [music](music/) | 原创配乐《升空》与混音脚本 |
-| [tests](tests/) | [网页自检](tests/README.md)、评分和硬件模拟测试 |
-| [THIRD-PARTY.txt](THIRD-PARTY.txt) | 第三方组件与许可说明 |
+## 授权
 
-欢迎在 [Issues](https://github.com/iotbarry/bairui-seat-rhythm/issues) 反馈问题。请说明系统、浏览器、使用模式和复现步骤，不要上传个人身体数据或设备标识。
-
-项目源码公开供查看。第三方组件按各自条款使用。项目名称、品牌、美术、音乐与提示音没有随第三方许可一并授权。
+自编的游戏、控制器固件和建模代码采用 [MIT 许可证](LICENSE)。商用、修改和分发时，请保留版权和许可声明。音乐、美术、语音、品牌、成品文件及第三方组件分别见[授权范围](RIGHTS.md)和[第三方组件说明](THIRD-PARTY.txt)。
 
 欢迎办公椅厂家尽快联系合作。
-
-程序猿白瑞
-

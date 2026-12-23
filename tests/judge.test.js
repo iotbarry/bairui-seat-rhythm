@@ -1,4 +1,5 @@
 require('../public/judge.js');
+// Retain the short synthetic chart for slow-mode tolerance and fuzz checks.
 const cues=[[8,10.667],[18.667,20.667],[29.333,32],[40,42],[50,52],[60,62],[80,81.6],[88,89.6],[96,97.6],[104,105.6]];
 let tests=0;
 function eq(actual,expected){
@@ -75,5 +76,25 @@ for(let i=0;i<500;i++){
     eq(j.message.length<=6,true);previous=j.hits;
   }
   j.step(120);eq(j.results.includes(0),false);
+}
+// Score the actual 60-cue chart shared by the desktop game and its web edition.
+globalThis.window=globalThis;
+require('../public/stage.js');
+eq(Rush.tempo,[156,168,180]);
+eq(Rush.notes.length,60);
+eq(Rush.goal,45);
+for(const n of [0,1,19,20,21,39,40,41,44,45,46,59,60]){
+  const j=new Judge(Rush.notes);
+  for(let i=0;i<n;i++){
+    const [s,e]=Rush.notes[i];
+    j.input(s+.08,true);
+    j.input(s+.09,true);
+    eq(j.hits,i);
+    j.input(e+.08,false);
+    eq(j.hits,i+1);
+  }
+  j.step(120);
+  eq(j.results,Rush.notes.map((_,i)=>i<n?1:-1));
+  eq(j.passed,n>=45);eq(j.best,n);eq(j.combo,n===60?60:0);
 }
 console.log(tests+' checks passed');

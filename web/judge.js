@@ -2,18 +2,18 @@
 globalThis.Judge = class Judge {
   constructor(notes) {
     if (!Array.isArray(notes) || notes.length === 0) throw new TypeError('缺少节拍');
-    this._cues = notes.map(([start,end], i) => {
+    this.fast = notes.length===60;this._cues = notes.map(([start,end], i) => {
       if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 ||
           start >= end || (i && start < notes[i-1][1])) throw new RangeError('节拍顺序有误');
       // Include some spare time for human response and wireless transport.
-      const stage = i < 3 ? 0 : i < 6 ? 1 : 2;
+      const stage = this.fast?Math.floor(i/20):i < 3 ? 0 : i < 6 ? 1 : 2;
       const span = end-start;
-      const lead = [.55,.45,.35][stage];
-      const lag = [.75,.65,.55][stage];
+      const lead = this.fast?[.25,.215,.18][stage]:[.55,.45,.35][stage];
+      const lag = this.fast?[.36,.32,.29][stage]:[.75,.65,.55][stage];
       return {
         start, end, first:start-lead,
-        last:start+Math.min(lag,span*.35),
-        release:end-Math.min(lead+.10,span*.35), limit:end+lag
+        last:start+Math.min(lag,span*(this.fast?.43:.35)),
+        release:end-Math.min(lead+(this.fast?0:.10),span*(this.fast?.43:.35)), limit:end+lag
       };
     });
     this.results = notes.map(()=>0);
@@ -25,7 +25,7 @@ globalThis.Judge = class Judge {
     this._next = 0;
     this._time = -Infinity;
   }
-  get passed(){ return this.hits >= 6 }
+  get passed(){ return this.hits >= (this.fast?Rush.goal:6) }
   _say(t,message){
     this.at = t;
     this.message = message;
@@ -76,7 +76,7 @@ globalThis.Judge = class Judge {
       // A release ends the attempt, including an early release. No retries
       // or strength bonuses, even if the switch bounces repeatedly.
       const hit = t + 1e-7 >= cue.release && t <= cue.limit + 1e-7;
-      this._finish(t,hit,hit ? (this.combo >= 2 ? '丝滑连击' : '刚刚好') : '早松也行');
+      this._finish(t,hit,hit ? (this.combo >= 2 ? '丝滑连击' : '刚刚好') : '松早了');
     }
   }
   cancel(t){

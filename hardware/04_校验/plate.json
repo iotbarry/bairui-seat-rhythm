@@ -1,0 +1,30 @@
+{
+  "count": 7,
+  "layers": {
+    "T2B_Peg_test": 32,
+    "P3_Motor": 33,
+    "P1_Foot": 32,
+    "P2_Spine": 95,
+    "P4_Spring": 40,
+    "T1_Spring_test": 40,
+    "T2A_Peg_test": 32
+  },
+  "spring_center_clearance_mm": [
+    0.4431747773439869,
+    0.5013953354013115
+  ],
+  "total_estimated_seconds": 13673,
+  "filament_g": 46.65,
+  "notes": [
+    {
+      "msg": "not_support_traditional_timelapse",
+      "level": "2",
+      "error_code": "10018003"
+    },
+    {
+      "msg": "not_support_traditional_timelapse",
+      "level": "3",
+      "error_code": "1000C003"
+    }
+  ]
+}
