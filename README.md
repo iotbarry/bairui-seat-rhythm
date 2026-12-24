@@ -4,6 +4,8 @@
 
 [在线玩一局](https://bairui.iot-time.com/seat/) · [小猿快跑](https://bairui.iot-time.com/seat/monkey/) · [下载 Windows 版](https://github.com/iotbarry/bairui-seat-rhythm/releases/latest) · [白瑞的世界](https://bairui.iot-time.com/seat/downloads/?v=pad11#hardware)
 
+**[项目视频 · 白瑞本人配音](https://github.com/iotbarry/bairui-seat-rhythm/releases/tag/video-v1)**　[抖音竖版](https://github.com/iotbarry/bairui-seat-rhythm/releases/download/video-v1/seat-rhythm-douyin.mp4) · [B 站横版](https://github.com/iotbarry/bairui-seat-rhythm/releases/download/video-v1/seat-rhythm-bilibili.mp4) · [原声](https://github.com/iotbarry/bairui-seat-rhythm/releases/download/video-v1/seat-rhythm-voice.m4a) · [中文字幕](video/seat-rhythm-zh-CN.srt)
+
 ![夹缝求生游戏画面](web/downloads/seat-preview.webp)
 
 ## 先玩一局
